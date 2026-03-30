@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUYWISE - Choose Language</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper single-wide">
+            <!-- Left Section - Branding & Info -->
+            <div class="left-section">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h1>BUYWISE</h1>
+                    </div>
+                    <p class="tagline" data-i18n="brand.tagline">Smart Shopping Across All Platforms</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-tag"></i>
+                        <div>
+                            <h3 data-i18n="feature.compare.title">Compare Prices</h3>
+                            <p data-i18n="feature.compare.desc">Find the best prices across multiple platforms instantly</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h3 data-i18n="feature.reviews.title">Smart Reviews</h3>
+                            <p data-i18n="feature.reviews.desc">Read genuine reviews from all platforms in one place</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-truck"></i>
+                        <div>
+                            <h3 data-i18n="feature.delivery.title">Delivery Dates</h3>
+                            <p data-i18n="feature.delivery.desc">Check delivery timelines and choose what works for you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h4>5M+</h4>
+                        <p data-i18n="stats.products">Products</p>
+                    </div>
+                    <div class="stat">
+                        <h4>10+</h4>
+                        <p data-i18n="stats.platforms">Platforms</p>
+                    </div>
+                    <div class="stat">
+                        <h4>50K+</h4>
+                        <p data-i18n="stats.users">Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Language Picker -->
+            <div class="right-section">
+                <div class="form-container">
+                    <div class="page-top">
+                        <div class="mini-brand">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>BUYWISE</span>
+                        </div>
+                        <a class="top-link" href="index.html" data-i18n="language.backToLogin">Back to Login</a>
+                    </div>
+                    <h2 data-i18n="language.title">Choose Your Language</h2>
+                    <p class="subtitle" data-i18n="language.subtitle">Your selection will apply to the next pages.</p>
+
+                    <div class="login-form" style="gap: 14px;">
+                        <button type="button" class="btn-login" data-lang="en">
+                            <span>English</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <button type="button" class="btn-login" data-lang="hi">
+                            <span>हिन्दी</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <button type="button" class="btn-login" data-lang="ur">
+                            <span>اردو</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <button type="button" class="btn-login" data-lang="mr">
+                            <span>मराठी</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <button type="button" class="btn-login" data-lang="kn">
+                            <span>ಕನ್ನಡ</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <button type="button" class="btn-login" data-lang="ta">
+                            <span>தமிழ்</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                        <div class="divider">
+                            <span data-i18n="language.continue">Continue</span>
+                        </div>
+
+                        <a href="dashboard.html" class="btn-login" style="text-decoration:none;">
+                            <span data-i18n="language.toDashboard">Continue to Dashboard</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <p class="signup-text">
+                            <a href="index.html" class="signup-link" data-i18n="language.backToLogin">Back to Login</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="security-badge">
+                    <i class="fas fa-globe"></i>
+                    <span data-i18n="language.note">You can change language anytime.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="language.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUYWISE - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper single-wide">
+            <!-- Left Section - Branding -->
+            <div class="left-section">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h1>BUYWISE</h1>
+                    </div>
+                    <p class="tagline" data-i18n="brand.tagline">Smart Shopping Across All Platforms</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-tag"></i>
+                        <div>
+                            <h3 data-i18n="feature.compare.title">Compare Prices</h3>
+                            <p data-i18n="feature.compare.desc">Find the best prices across multiple platforms instantly</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <h3 data-i18n="feature.reviews.title">Smart Reviews</h3>
+                            <p data-i18n="feature.reviews.desc">Read genuine reviews from all platforms in one place</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-truck"></i>
+                        <div>
+                            <h3 data-i18n="feature.delivery.title">Delivery Dates</h3>
+                            <p data-i18n="feature.delivery.desc">Check delivery timelines and choose what works for you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h4>5M+</h4>
+                        <p data-i18n="stats.products">Products</p>
+                    </div>
+                    <div class="stat">
+                        <h4>10+</h4>
+                        <p data-i18n="stats.platforms">Platforms</p>
+                    </div>
+                    <div class="stat">
+                        <h4>50K+</h4>
+                        <p data-i18n="stats.users">Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Dashboard Content -->
+            <div class="right-section right-section--dashboard">
+                <div class="form-container">
+                    <div class="page-top">
+                        <div class="mini-brand">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>BUYWISE</span>
+                        </div>
+                        <a class="top-link" href="language.html" data-i18n="language.change">Change language</a>
+                    </div>
+                    <h2 data-i18n="dashboard.title">Dashboard</h2>
+                    <p class="subtitle" data-i18n="dashboard.subtitle">Search a product and compare price, reviews, and delivery.</p>
+
+                    <div class="login-form" style="gap: 14px;">
+                        <div class="form-group">
+                            <label for="q" data-i18n="dashboard.searchLabel">Search</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-magnifying-glass"></i>
+                                <input
+                                    type="text"
+                                    id="q"
+                                    placeholder="Search products (e.g., iPhone 15, headphones)"
+                                    data-i18n-placeholder="dashboard.searchPlaceholder"
+                                />
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-login" id="searchBtn" data-i18n-span="dashboard.searchBtn">
+                            <span>Search</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <div id="resultsWrap" style="display:none;">
+                            <div class="divider">
+                                <span data-i18n="dashboard.results">Results</span>
+                            </div>
+
+                            <div class="results" id="resultsList"></div>
+                            <div class="results-empty" id="resultsEmpty" style="display:none;" data-i18n="dashboard.empty">No results yet. Search above.</div>
+
+                            <div class="selected-bar">
+                                <div class="selected-text">
+                                    <span data-i18n="dashboard.selected">Selected</span>
+                                    <span class="selected-count" id="selectedCount">0</span>
+                                </div>
+                                <button type="button" class="btn-login" id="compareSelected" data-i18n-span="dashboard.compareSelected" disabled>
+                                    <span>Compare Selected</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-extras" id="dashboardExtras">
+
+                        <div class="divider">
+                            <span data-i18n="dashboard.locationSection">Location</span>
+                        </div>
+
+                        <div class="form-group" style="margin-top:0;">
+                            <label for="country" data-i18n="dashboard.countryLabel">Country</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-globe"></i>
+                                <select id="country" class="select">
+                                    <option value="" selected data-i18n="dashboard.countryPlaceholder">Select country</option>
+                                    <option value="IN" data-i18n="dashboard.countryIndia">India</option>
+                                    <option value="US" data-i18n="dashboard.countryUS">United States</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="divider">
+                            <span data-i18n="dashboard.deliverySection">Delivery & Rating</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="margin:0;" id="pincodeGroup">
+                                <label for="pincode" data-i18n="dashboard.pincodeLabel" id="pincodeLabel">Pincode</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-location-dot"></i>
+                                    <input
+                                        type="text"
+                                        id="pincode"
+                                        inputmode="numeric"
+                                        maxlength="6"
+                                        placeholder="Enter 6-digit pincode"
+                                        data-i18n-placeholder="dashboard.pincodePlaceholder"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin:0;">
+                                <label for="deliveryWithin" data-i18n="dashboard.deliveryLabel">Deliver within</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-truck-fast"></i>
+                                    <select id="deliveryWithin" class="select">
+                                        <option value="1">1 day</option>
+                                        <option value="2">2 days</option>
+                                        <option value="3">3 days</option>
+                                        <option value="5">5 days</option>
+                                        <option value="7" selected>7 days</option>
+                                        <option value="10">10 days</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top:0;">
+                            <label for="minRating" data-i18n="dashboard.ratingLabel">Minimum Rating</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-star"></i>
+                                <select id="minRating" class="select">
+                                    <option value="0" selected>Any</option>
+                                    <option value="3">3.0+</option>
+                                    <option value="3.5">3.5+</option>
+                                    <option value="4">4.0+</option>
+                                    <option value="4.5">4.5+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sortBy" data-i18n="dashboard.sortLabel">Sort By</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-arrow-down-wide-short"></i>
+                                <select id="sortBy" class="select">
+                                    <option value="priceAsc" data-i18n="dashboard.sort.priceAsc">Price: Low to High</option>
+                                    <option value="priceDesc" data-i18n="dashboard.sort.priceDesc">Price: High to Low</option>
+                                    <option value="ratingDesc" data-i18n="dashboard.sort.ratingDesc">Rating: High to Low</option>
+                                    <option value="reviewsDesc" data-i18n="dashboard.sort.reviewsDesc">Reviews: High to Low</option>
+                                    <option value="deliverySoon" data-i18n="dashboard.sort.deliverySoon">Delivery: Soonest</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="divider">
+                            <span data-i18n="dashboard.sources">Platforms</span>
+                        </div>
+
+                        <div class="chip-row" id="sources"></div>
+
+                        <div class="divider">
+                            <span data-i18n="dashboard.quick">Quick actions</span>
+                        </div>
+
+                        <div class="social-login">
+                            <a class="social-btn" href="language.html" title="Language" style="text-decoration:none;">
+                                <i class="fas fa-language"></i>
+                            </a>
+                            <a class="social-btn" id="logoutBtn" href="index.html" title="Logout" style="text-decoration:none;">
+                                <i class="fas fa-right-from-bracket"></i>
+                            </a>
+                        </div>
+
+                        <p class="signup-text">
+                            <a href="language.html" class="signup-link" data-i18n="language.change">Change language</a>
+                        </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-badge">
+                    <i class="fas fa-circle-info"></i>
+                    <span data-i18n="dashboard.note">This is a prototype UI (no real API yet).</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

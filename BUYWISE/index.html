@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUYWISE - Compare & Save</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <!-- Left Section - Branding & Info -->
+            <div class="left-section">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h1>BUYWISE</h1>
+                    </div>
+                    <p class="tagline" data-i18n="brand.tagline">Smart Shopping Across All Platforms</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-tag"></i>
+                        <h3 data-i18n="feature.compare.title">Compare Prices</h3>
+                        <p data-i18n="feature.compare.desc">Find the best prices across multiple platforms instantly</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <h3 data-i18n="feature.reviews.title">Smart Reviews</h3>
+                        <p data-i18n="feature.reviews.desc">Read genuine reviews from all platforms in one place</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-truck"></i>
+                        <h3 data-i18n="feature.delivery.title">Delivery Dates</h3>
+                        <p data-i18n="feature.delivery.desc">Check delivery timelines and choose what works for you</p>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h4>5M+</h4>
+                        <p data-i18n="stats.products">Products</p>
+                    </div>
+                    <div class="stat">
+                        <h4>10+</h4>
+                        <p data-i18n="stats.platforms">Platforms</p>
+                    </div>
+                    <div class="stat">
+                        <h4>50K+</h4>
+                        <p data-i18n="stats.users">Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Login Form -->
+            <div class="right-section">
+                <div class="form-container">
+                    <h2 data-i18n="login.title">Welcome Back</h2>
+                    <p class="subtitle" data-i18n="login.subtitle">Log in to start comparing and saving</p>
+
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="email" data-i18n="login.emailLabel">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="you@example.com"
+                                    data-i18n-placeholder="login.emailPlaceholder"
+                                    required
+                                >
+                            </div>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" data-i18n="login.passwordLabel">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Enter your password"
+                                    data-i18n-placeholder="login.passwordPlaceholder"
+                                    required
+                                >
+                                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                            </div>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" name="remember" id="remember">
+                                <span data-i18n="login.remember">Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password" data-i18n="login.forgot">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-login" data-i18n-span="login.signIn">
+                            <span>Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <div class="divider">
+                            <span data-i18n="login.orContinue">Or continue with</span>
+                        </div>
+
+                        <div class="social-login">
+                            <button type="button" class="social-btn google" title="Google">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button type="button" class="social-btn facebook" title="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </button>
+                            <button type="button" class="social-btn github" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+
+                        <p class="signup-text">
+                            <span data-i18n="login.noAccount">Don't have an account?</span>
+                            <a href="signup.html" class="signup-link" data-i18n="login.signUpHere">Sign up here</a>
+                        </p>
+                    </form>
+                </div>
+
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span data-i18n="login.secure">SSL Secured & Privacy Protected</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating elements for design -->
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
